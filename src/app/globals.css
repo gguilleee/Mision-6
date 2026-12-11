@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+/* El modo oscuro se activa con la clase .dark en <html> (botón de tema), no solo con el sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Sistema de diseño de Cántaro. Cada token genera utilidades (bg-barro-600, font-display,
+  p-seccion, rounded-cantaro, shadow-barro, animate-aparecer…) y además queda como variable CSS.
+*/
+@theme {
+  /* Tipografías: cargadas desde Google Fonts en app/layout.tsx */
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
+
+  /* Barro: el color del botijo. Para texto sobre fondo claro se usa 700 o más oscuro. */
+  --color-barro-50: #fbf4ee;
+  --color-barro-100: #f5e4d6;
+  --color-barro-200: #ebc8ad;
+  --color-barro-300: #dda27c;
+  --color-barro-400: #cd7d52;
+  --color-barro-500: #b8623a;
+  --color-barro-600: #9a4d2c;
+  --color-barro-700: #7b3c24;
+  --color-barro-800: #5c2d1c;
+  --color-barro-900: #3d1f15;
+
+  /* Agua: el acento frío. */
+  --color-agua-200: #bfe6ec;
+  --color-agua-300: #8fd0dc;
+  --color-agua-500: #2393a8;
+  --color-agua-700: #165d6b;
+
+  /* Cal (paredes encaladas) y noche de verano para el modo oscuro. */
+  --color-cal: #fbf8f2;
+  --color-noche-700: #2e2a38;
+  --color-noche-800: #211e29;
+  --color-noche-900: #16141c;
+
+  /* Espaciado con nombre: márgenes laterales y separación entre secciones. */
+  --spacing-gutter: 1.25rem;
+  --spacing-seccion: 5rem;
+
+  /* Radio y sombra propios */
+  --radius-cantaro: 1.75rem;
+  --shadow-barro: 0 1px 0 rgb(123 60 36 / 0.08), 0 18px 40px -22px rgb(123 60 36 / 0.55);
+
+  /* BONUS: animaciones registradas como utilidades (animate-aparecer, animate-gotear) */
+  --animate-aparecer: aparecer 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-gotear: gotear 2.6s ease-in infinite;
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes gotear {
+    0%,
+    55% {
+      opacity: 0;
+      transform: translateY(0) scale(0.6);
+    }
+    65% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(2.5rem) scale(0.9);
+    }
+  }
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth motion-reduce:scroll-auto;
+  }
+  body {
+    @apply bg-cal font-sans text-barro-900 antialiased dark:bg-noche-900 dark:text-barro-100;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+}
